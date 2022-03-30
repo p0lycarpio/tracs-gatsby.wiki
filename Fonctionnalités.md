@@ -1,4 +1,4 @@
-## Articles générés dynamiquement
+# Articles générés dynamiquement
 
 Les articles se trouvant dans un dossier spécifique, ex: ``content/articles`` sont au format [MDX](https://mdxjs.com/) (Markdown + React).
 Avec un dossier par article, et le fichier en question nommé `index.mdx` on peut utiliser des slugs.
