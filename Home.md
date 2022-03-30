@@ -3,7 +3,7 @@ Les différentes pages de ce wiki permettent de faire le lien entre les _user-st
 
 ## Monter en compétences
 
-1. [Découverte de Gatsby](decouverte)
+1. [Découverte de Gatsby](Découverte-de-Gatsby)
 
 ## Implémentation de fonctionnalités
 
