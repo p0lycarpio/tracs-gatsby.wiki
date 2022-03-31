@@ -4,4 +4,4 @@ Les différentes pages de ce wiki permettent de faire le lien entre les _user-st
 ## Documentation
 
 1. [Bases de Gatsby](Découverte-de-Gatsby)
-1. **[Fonctionnalités](Fonctionnalités)**
+2. **[Fonctionnalités](Fonctionnalités)**

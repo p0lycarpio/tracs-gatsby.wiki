@@ -1,6 +1,6 @@
 # Articles générés dynamiquement
 
-*[US1: Lire des articles · Issue #1 · p0lycarpio/tracs-gatsby · GitHub](https://github.com/p0lycarpio/tracs-gatsby/issues/1)*
+*[US1: Lire des articles](https://github.com/p0lycarpio/tracs-gatsby/issues/1)*
 
 L'approche de développement programatique permet de signifier à Gatsby que l'on souhaite générer une page par article selon le fichier `{mdx.slug}.js` qui lui même est dynamique. Pour la création du fichier en lui même, il respecte ce qu'il se trouve entre les acollades.
 
@@ -15,7 +15,7 @@ Depuis une source unique de MDX, il est possible d'utiliser la notation `{mdx.sl
 6:15:10 PM: error Building static HTML failed for path "/themes/gilberto-gil/"
 ```
 
-Cela s'expliquer car j'ai réutilisé la même logique que pour le développement de la fonctionnalité [Articles générés dynamiquement](#Articles générés dynamiquement). Gatsby génère tout par défaut et essaye de générer un article dans le dossier thèmes.
+Cela s'explique car j'ai réutilisé la même logique que pour le développement de la fonctionnalité [Articles générés dynamiquement](#Articles générés dynamiquement). Gatsby génère tout par défaut et essaye de générer un article dans le dossier thèmes.
 
 ```
 |-- src
