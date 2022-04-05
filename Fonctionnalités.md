@@ -32,3 +32,13 @@ Cela s'explique car j'ai réutilisé la même logique que pour le développement
 Pour palier ce problème, après de nombreuses recherches, j'ai trouvé un article de blog expliquant comment gérer ce cas de plusieurs sources MDX :
 
 [Gatsby File System Route API: Multiple Source MDX](https://paulie.dev/posts/2021/03/file-system-routes-multi-source-mdx/)
+
+# L'internationalisation
+
+Pouvoir lire du contenu dans plusieurs langues.
+
+*[US5: Lire un article dans une autre langue](https://github.com/p0lycarpio/tracs-gatsby/issues/8)*
+
+Utilisation du fichier `gatsby-node.js` pour mieux gérer les pages. https://www.gatsbyjs.com/docs/creating-and-modifying-pages/
+
+Après une étude des solutions d'i18n, j'ai trouvé que les plugins officiels [gatsby-theme-i18n](https://www.gatsbyjs.com/plugins/gatsby-theme-i18n/i18n) et [gatsby-theme-i18n-react-i18next](https://www.gatsbyjs.com/plugins/gatsby-theme-i18n-react-i18next/) permettent de répondre au besoin et fournissent des composats utiles comme *LocalizedLink* et *MdxLink*. Gastby fournit également un exemple plus bas niveau d'internationnalisation.

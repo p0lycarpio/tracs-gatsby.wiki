@@ -3,5 +3,6 @@ Les différentes pages de ce wiki permettent de faire le lien entre les _user-st
 
 ## Documentation
 
-1. [Bases de Gatsby](Découverte-de-Gatsby)
-2. **[Fonctionnalités](Fonctionnalités)**
+1. [Bases de Gatsby](Bases-de-Gatsby)
+2. [Le langage de requêtage : GraphQL](GraphQL.md)
+3. **[Fonctionnalités](Fonctionnalités)**
