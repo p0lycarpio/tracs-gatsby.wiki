@@ -28,7 +28,7 @@ exports.sourceNodes = async ({ actions, createNodeId, createContentDigest }) => 
 
 ### allMdx
 
-Récuperer tous les MDX
+Reqûete permettant de récupérer tous les Mardkwon
 
 ```json
   {
@@ -39,6 +39,28 @@ Récuperer tous les MDX
         title
         type
       }
+    }
+  }
+}
+```
+
+### allArticles
+
+Récuperer tous les articles
+
+```graphql
+{
+  allMdx(
+    filter: {fileAbsolutePath: {regex: "/articles/"}}
+  ) {
+    nodes {
+      frontmatter {
+        date
+        title
+        slug
+        author
+      }
+      body
     }
   }
 }
