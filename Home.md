@@ -1,7 +1,7 @@
 Bienvenue sur le wiki du projet !
 Les différentes pages de ce wiki permettent de faire le lien entre les _user-stories_ et la mise en œuvre techique.
 
-**Pour la présentation générale du projet, voir [README.md](https://github.com/p0lycarpio/tracs-gatsby/blob/main/README.md)****
+**Pour la présentation générale du projet, voir [README.md](https://github.com/p0lycarpio/tracs-gatsby/blob/main/README.md)**
 
 ## Documentation technique
 

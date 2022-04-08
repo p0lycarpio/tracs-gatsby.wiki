@@ -28,10 +28,10 @@ exports.sourceNodes = async ({ actions, createNodeId, createContentDigest }) => 
 
 ### allMdx
 
-Reqûete permettant de récupérer tous les Mardkwon
+Reqûete permettant de récupérer tous les Markdown MDX
 
-```json
-  {
+```graphql
+{
   allMdx {
     nodes {
       id
@@ -50,9 +50,7 @@ Récuperer tous les articles
 
 ```graphql
 {
-  allMdx(
-    filter: {fileAbsolutePath: {regex: "/articles/"}}
-  ) {
+  allMdx(filter: { fileAbsolutePath: { regex: "/articles/" } }) {
     nodes {
       frontmatter {
         date
@@ -64,17 +62,21 @@ Récuperer tous les articles
     }
   }
 }
+
 ```
 
 ### allMdx lang
 
 Récuperer tous les articles en anglais
 
-```json
+```graphql
 {
   allMdx(
-    filter: {fileAbsolutePath: {regex: "/articles/"}, fields: {locale: {eq: "en"}}}
-    sort: {fields: frontmatter___date, order: DESC}
+    filter: {
+      fileAbsolutePath: { regex: "/articles/" }
+      fields: { locale: { eq: "en" } }
+    }
+    sort: { fields: frontmatter___date, order: DESC }
     limit: 5
   ) {
     nodes {
@@ -92,4 +94,5 @@ Récuperer tous les articles en anglais
     }
   }
 }
+
 ```

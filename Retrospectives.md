@@ -1,5 +1,3 @@
-# Rétrospectives
-
 ## Rétrospective du 08/04, millieu de projet
 
 Le projet avance bien globalement. Les solutions techniques pour chaque fonctionnalité sont multiples, cela demande donc une réflexion au préalable. Peut-être que la partie conception et réflexion sur l'architecture du site aurait pu être un élément du backlog ? Ceci-dit, j'ai pu tester différentes approches et solutions comme pour les US3 et 5 (changement du mode de la création de pages au profit de `node-gatsby.js`).
