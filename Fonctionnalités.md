@@ -147,7 +147,9 @@ Pouvoir lire du contenu dans plusieurs langues.
 
 ## Internationalisation d'articles
 
-*[US5: Lire un article dans une autre langue](https://github.com/p0lycarpio/tracs-gatsby/issues/8)*
+### [US5: Lire un article dans une autre langue](https://github.com/p0lycarpio/tracs-gatsby/issues/8), en fonction de la langue utilisateur
+
+Les articles doivent pouvoir être multilingues et l'utilisateur doit pour changer de langue facilement (via des liens clicables).
 
 L'utilisation du fichier `gatsby-node.js` est privilégiée pour mieux gérer les pages, que la méthode précédente. https://www.gatsbyjs.com/docs/creating-and-modifying-pages/ Cela équivaut à :
 
@@ -162,6 +164,7 @@ const result = await graphql(`
               type
               slug
               theme_id
+              lang
             }
           }
         }
@@ -178,11 +181,156 @@ const result = await graphql(`
         component: articleTemplate,
         context: {
           slug: node.childMdx.frontmatter.slug,
+          locale: node.childMdx.frontmatter.lang
         },
       })
     }
 ```
 
-Après une étude des solutions d'i18n, j'ai trouvé que les plugins officiels [gatsby-theme-i18n](https://www.gatsbyjs.com/plugins/gatsby-theme-i18n/i18n) et [gatsby-theme-i18n-react-i18next](https://www.gatsbyjs.com/plugins/gatsby-theme-i18n-react-i18next/) permettent de répondre au besoin et fournissent des composats utiles comme *LocalizedLink* et *MdxLink*. Gastby fournit également un exemple plus bas niveau d'internationnalisation.
+Après une étude des solutions d'i18n, j'ai trouvé que les plugins officiels [gatsby-theme-i18n](https://www.gatsbyjs.com/plugins/gatsby-theme-i18n) et [gatsby-theme-i18n-react-i18next](https://www.gatsbyjs.com/plugins/gatsby-theme-i18n-react-i18next/) permettent de répondre au besoin et fournissent des composats utiles comme *LocalizedLink* et *MdxLink*. Gastby fournit également [un exemple plus bas niveau ](https://github.com/gatsbyjs/gatsby/tree/master/examples/using-i18n)d'internationnalisation qu'il pourra être utile dans un second temps (en dehors du POC).
 
-*[US7: Choisir la langue d'un article seulement](https://github.com/p0lycarpio/tracs-gatsby/issues/12)* : implémenter le changement de langue sur un article n'étant pas traduit. Gérer le cas du *fold-back*. Dans le template d'article, je fais une requête par `slug` et par `locale` ; si l'article n'existe pas, je recherche juste par `slug` et propose les autres articles disponibles.
+Cette requête permet de récupérer un article et ses traductions en fonction de sa `locale` et de son `frontmatter.slug` :
+
+```graphql
+  query ($locale: String!, $slug: String!) {
+    mdx(fields: { locale: { eq: $locale } }, frontmatter: { slug: { eq: $slug } }) {
+      frontmatter {
+        slug
+        title
+      }
+      body
+      slug
+    }
+    allMdx(filter: { frontmatter: { slug: { eq: $slug } } }) {
+      nodes {
+        fields {
+          locale
+        }
+        frontmatter {
+          title
+        }
+        body
+      }
+    }
+  }
+```
+
+`$locale` et `$slug` sont des variables passées au composant par `context`, du fichier `gatsby-node.js`.
+
+### Internationnalisation de l'interface
+
+Les traductions de l'interface et la configuration sont stockés dans le dossier i18n :
+
+```
+.
+├── config.json
+└── react-i18next
+    ├── en
+    │   └── index.json
+    └── fr
+        └── index.json
+```
+
+Exemple de ce qe contient fr/index.json :
+
+```yml
+{
+  "welcome": "Bienvenue à bord !",
+  "description": "Transatlantic Cultures décrypte la mécanique des échanges culturels qui se sont développés, depuis la fin du XVIIIe siècle, entre l’Europe, l’Afrique et les Amériques. Des mathématiques à la makossa, de Frederick Douglass à Gilberto Gil, des Expositions universelles aux Jeux Olympiques, immergez-vous dès maintenant dans la richesse et la diversité des mondes atlantiques.",
+  "themes": "Thèmes",
+  "article404": "Article non trouvé",
+  "article404msg": "L'article demandé dans cette langue n'a pas encore été traduit",
+  "dispo": "Il est tout de même disponible en : ",
+  "articles_title": "Articles de A à Z"
+}
+```
+
+Ensuite, grâce à l'extension [gatsby-theme-i18n-react-i18next](https://www.gatsbyjs.com/plugins/gatsby-theme-i18n-react-i18next/), je peux appeler la fonction `useTranslation()`  pour ensuite afficher l'interface dynamiquement :
+
+```js
+const IndexPage = () => {
+  const { t } = useTranslation("index")
+
+  return (
+    <main>
+      <Layout page="/">
+        <h1>{t("welcome")}</h1>
+        <p>{t("description")}</p>
+        <br></br>
+        <h2>Articles</h2>
+        <ArticleList />
+      </Layout>
+    </main>
+  )
+}
+
+export default IndexPage
+```
+
+Le composant "Lang" que j'ai créé utilise des liens localisés et renvoie vers la page actuelle mais dans la langue demandée.
+
+
+
+### [US7: Choisir la langue d'un article seulement](https://github.com/p0lycarpio/tracs-gatsby/issues/12), fallback d'articles
+
+Implémentation du changement de langue sur un article n'étant pas traduit. Gérer le cas du *fold-back*. Dans le template d'article, je fais une requête par `slug` et par `locale` ; si l'article n'existe pas, je recherche juste par `slug` et propose les autres articles disponibles. Cela ce fait simplement en testant si le retour de la requête GraphQL est non vide :
+
+```js
+if (!data.mdx) {
+      return (
+        <main>
+          <Layout>
+            <h1>{t("article404")}</h1> // Affiche un titre localisé de "Article non trouvé"
+            <div>
+              <p>{t("article404msg")}</p> // Message
+              <p>
+                {t("dispo")}
+// On boucle sur les articles dispo dans les autres langues pour les proposer au lecteur
+                {data.allMdx.nodes.map(article => (
+                  <span key={article.id}>
+                    <button onClick={event => callArticle(article.fields.locale, event)}>
+                      {article.fields.locale.toUpperCase()}
+                    </button>
+                    {` `}
+                  </span>
+                ))}
+              </p>
+            </div>
+          </Layout>
+        </main>
+      )
+```
+
+# Consulter des articles par thème
+
+[US3: Consulter les articles d'un thème #9](https://github.com/p0lycarpio/tracs-gatsby/issues/9)
+
+La démarche est similaire que pour la liste d'articles (voir plus haut) mais on fait cela avec les thèmes.
+
+Avec l'i18n, l'élément du backlog [Fonction filtre pour les article #14](https://github.com/p0lycarpio/tracs-gatsby/issues/14) est apparu. L'utilisation d'une requête GRaphQL avec `group` permet ensuite de faire le traitement voulu :
+
+```graphql
+allMdx(filter: { fileAbsolutePath: { regex: "/articles/" }, frontmatter: { theme_id: { eq: $theme_id } } }) {
+      group(field: frontmatter___slug) {
+        nodes {
+          frontmatter {
+            date
+            title
+            slug
+            author
+            lang
+          }
+          fields {
+            locale
+          }
+          id
+          slug
+          excerpt
+        }
+      }
+    }
+```
+
+```js
+
+```
