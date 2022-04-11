@@ -385,3 +385,117 @@ Je peux ensuite l'appeller comme ceci (dans un useEffect dans le cas présent, p
     setArticles(results)
   }, [data.allMdx.group, locale])
 ```
+
+# Implémenter une recherche
+
+[US4: Rechercher un contenu #7](https://github.com/p0lycarpio/tracs-gatsby/issues/7) 
+
+On souhaite pouvoir recherche des articles disponible sur le site via une barre.
+
+Pour cette fonctionnalité, il y a plusieurs moyens de faire. On peut faire appel à un service externe comme Algolia ou l'intégrer à un Elasticsearch que l'on a sur un serveur.
+
+Etant donné qu'on veut éviter de maintenir plusieurs services et que l'on a fait le choix de faire le parti pris du "tout généré", je vais mettre en place une recherche client-side.
+
+2 solutions via des plugins existants se sont proposées à moi :
+
+- [gatsby-plugin-elasticlunr-search](https://www.gatsbyjs.com/plugins/@gatsby-contrib/gatsby-plugin-elasticlunr-search)
+
+- [gatsby-plugin-local-search](https://www.gatsbyjs.com/plugins/gatsby-plugin-local-search)
+
+J'ai décidé de tester les 2 ([sur des branches différentes](https://github.com/p0lycarpio/tracs-gatsby/branches)) pour avoir un meilleur aperçu de ce que propose chaque solution et quelle est la plus adaptée.
+
+Après développement, j'ai décidé de retenir la seconde option. Elle me paraît plus clair à comprendre et à développer et permet de créer plusieurs indexes de recherches. Exemple avec les articles. On créé un index article dans `gatsby-config.js` :
+
+```js
+{
+      // https://github.com/angeloashmore/gatsby-plugin-local-search
+      resolve: `gatsby-plugin-local-search`,
+      options: {
+        name: "articles",
+        engine: "flexsearch",
+        query: `
+          {
+            allMdx(filter: { fileAbsolutePath: { regex: "/articles/" }}) {
+              nodes {
+                id
+                frontmatter {
+                  title
+                  author
+                  date
+                  slug
+                  lang
+                }
+              }
+            }
+          }
+        `,
+        ref: "id", // Unique id
+        index: ["title", "author", "theme_id"], // Fields to index
+        store: ["title", "id", "lang", "slug", "author"],
+        // map the result from the GraphQL query
+        normalizer: ({ data }) =>
+          data.allMdx.nodes.map(node => ({
+            id: node.id,
+            slug: node.frontmatter.slug,
+            title: node.frontmatter.title,
+            author: node.frontmatter.author,
+            lang: node.frontmatter.lang,
+          })),
+      },
+      engineOptions: "performance", // On peut spécifier le type de recherche !
+    },
+```
+
+Cet index apparaît ensuite comme noeud dans notre GraphQL, sous le nom de "allLocalSearchArticles" :
+
+![Index d'articles](https://raw.githubusercontent.com/wiki/p0lycarpio/tracs-gatsby/search-index.png)
+
+On peut ensuite y faire appel dans un composant de recherche :
+
+```js
+const SearchBar = () => {
+  const data = useStaticQuery(graphql`
+    query {
+      allLocalSearchArticles {
+        nodes {
+          id
+          store
+          index
+        }
+      }
+    }
+  `)
+
+  const index = data.allLocalSearchArticles.nodes[0].index
+  const store = data.allLocalSearchArticles.nodes[0].store
+
+  const [query, setQuery] = useState("")
+  const results = useFlexSearch(query, index, store) // https://github.com/angeloashmore/react-use-flexsearch
+
+  return (
+    <div style={{ marginTop: 16 }}>
+      <input
+        value={query}
+        onChange={e => {
+          setQuery(e.target.value)
+        }}
+      />
+      <ul style={resultsStyle}>
+        {results.map(result => (
+          <li key={result.id}>
+            <LocalizedLink to={result.slug} language={result.lang}>
+              {result.title}
+            </LocalizedLink>
+            <span>{result.lang ? " (" + result.lang + ") " : ""}</span>
+            <small>{result.author ? result.author : ""}</small>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+export default SearchBar
+```
+
+Cette solution "local-plugin-search"  est plus simple et plus puissante que celle que j'ai testée avant, c'est la raison pour laquelle je la retiens.
