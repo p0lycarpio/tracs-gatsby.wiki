@@ -7,7 +7,8 @@ Les différentes pages de ce wiki permettent de faire le lien entre les _user-st
 
 1. [Bases de Gatsby](Bases-de-Gatsby)
 2. [Le langage de requêtage : GraphQL](GraphQL)
-3. **[Fonctionnalités](Fonctionnalités)**
+3. **[Test de fonctionnalités Gatsby](Fonctionnalités)**
+4. [Déploiement cloud avec Netlify](Déploiement-dans-le-cloud)
 
 ## Projet
 

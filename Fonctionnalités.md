@@ -1,4 +1,6 @@
-# Articles générés dynamiquement
+Cette page rassemble toutes les fonctionnalités que j'ai voulu implémenter avec Gatsby.
+
+# Pouvoir générer des articles dynamiquement
 
 ## *[US1: Lire un article](https://github.com/p0lycarpio/tracs-gatsby/issues/1)*
 
@@ -90,7 +92,7 @@ export default function ArticleList() {
 }
 ```
 
-# Plusieurs sources de donneés MDX
+# Intégrer plusieurs sources de donneés MDX
 
 *[US3: Consulter les articles d'un thème](https://github.com/p0lycarpio/tracs-gatsby/issues/9)*
 
@@ -145,7 +147,7 @@ Dans le composant, je rajoute ce champ dans le nom de fichier, comme dans ce cas
 
 Pouvoir lire du contenu dans plusieurs langues.
 
-## Internationalisation d'articles
+## Lire des articles en plusieurs langues
 
 ### [US5: Lire un article dans une autre langue](https://github.com/p0lycarpio/tracs-gatsby/issues/8), en fonction de la langue utilisateur
 
@@ -269,8 +271,6 @@ export default IndexPage
 
 Le composant "Lang" que j'ai créé utilise des liens localisés et renvoie vers la page actuelle mais dans la langue demandée.
 
-
-
 ### [US7: Choisir la langue d'un article seulement](https://github.com/p0lycarpio/tracs-gatsby/issues/12), fallback d'articles
 
 Implémentation du changement de langue sur un article n'étant pas traduit. Gérer le cas du *fold-back*. Dans le template d'article, je fais une requête par `slug` et par `locale` ; si l'article n'existe pas, je recherche juste par `slug` et propose les autres articles disponibles. Cela ce fait simplement en testant si le retour de la requête GraphQL est non vide :
@@ -331,6 +331,57 @@ allMdx(filter: { fileAbsolutePath: { regex: "/articles/" }, frontmatter: { theme
     }
 ```
 
-```js
+La fonction créé à été ajoutée dans un fichier commun qui regroupera les fonctions utiles :
 
+```js
+/**
+ * Obtenir une liste d'article dans la langue désirée. Sinon, renvoie l'article dans la langue disponible.
+ * @param  {Object} articlesGroupedList Retour de la query GraphQL **grouppée**
+ * @param  {String} currentLocale Langue souhaitée. Code à 2 lettres ex: "fr"
+ * @return {Array} Tableau d'objets de tous les articles
+ */
+export function filterArticlesByLocale(articlesGroupedList, currentLocale) {
+  const results = []
+
+  articlesGroupedList.forEach(article_group => {
+    // One locale only
+    if (article_group.nodes.length === 1) {
+      results.push(article_group.nodes[0])
+    }
+    // Select user locale
+    else {
+      let selected_article = undefined
+      article_group.nodes.forEach(article => {
+        if (article.frontmatter.lang === currentLocale) {
+          selected_article = article
+        }
+      })
+      // English fallback
+      if (selected_article === undefined) {
+        article_group.nodes.forEach(article => {
+          if (article.frontmatter.lang === "en") {
+            selected_article = article
+          }
+        })
+      }
+      // Last fallback
+      if (selected_article === undefined) {
+        selected_article = article_group.nodes[0]
+      }
+      // There is a result !
+      results.push(selected_article)
+    }
+  })
+  return results
+}
+```
+
+Je peux ensuite l'appeller comme ceci (dans un useEffect dans le cas présent, pour les thèmes) :
+
+```js
+  React.useEffect(() => {
+    const articlesTheme = filterArticlesByLocale(data.allMdx.group, locale)
+    const results = sortArticles(articlesTheme, "date")
+    setArticles(results)
+  }, [data.allMdx.group, locale])
 ```

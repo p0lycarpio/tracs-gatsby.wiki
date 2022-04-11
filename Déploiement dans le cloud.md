@@ -1,0 +1,33 @@
+J'ai décidé de déployer mon site en temps réel dans le cloud, en utilisant le service Netlify. Il a la particularité d'être conçu pour déployer des projets web, et est assez agnostique concernant les frameworks utilisés.
+
+Netlify propose une offre gratuite très permisive et possède une très bonne intégration avec Github et mon projet. En effet, Netlify va se charger dans mon cas de `build` mon code depuis Github et va ensuite le servir sur le web.
+
+## Mise en place
+
+Après m'être identifié sur le service, puis avoir connecté mon dépôt Github, j'ai créé une nouvelle application. Netlify détecte automatiquement le type de projet en fonction du code présent dans le dépôt.
+
+![Capture Netlify create project](https://www.netlify.com/v3/img/blog/deploy_settings.png)
+
+Ensuite, Netlify construit automatiquemet le projet, à chaque commit dans la branche `master` :
+
+![Building](https://www.netlify.com/v3/img/blog/deploy_progress.png)
+
+Voici le résultat : https://tracs-polycarpio.netlify.app/fr/
+
+### Bug rencontrés
+
+Lors du projet, j'ai du faire face à une erreur de build :
+
+```json
+{"errorType":"Runtime.ImportModuleError","errorMessage":"Error: Cannot find module '/var/task/.cache/page-ssr'\nRequire stack:\n- /var/task/.netlify/functions-internal/__dsg/__dsg.js\n- /var/task/__dsg.js\n- /var/runtime/UserFunction.js\n- /var/runtime/index.js","trace":["Runtime.ImportModuleError: Error: Cannot find module '/var/task/.cache/page-ssr'","Require stack:","- /var/task/.netlify/functions-internal/__dsg/__dsg.js","- /var/task/__dsg.js","- /var/runtime/UserFunction.js","- /var/runtime/index.js","    at _loadUserApp (/var/runtime/UserFunction.js:202:13)","    at Object.module.exports.load (/var/runtime/UserFunction.js:242:17)","    at Object.<anonymous> (/var/runtime/index.js:43:30)","    at Module._compile (internal/modules/cjs/loader.js:1085:14)","    at Object.Module._extensions..js (internal/modules/cjs/loader.js:1114:10)","    at Module.load (internal/modules/cjs/loader.js:950:32)","    at Function.Module._load (internal/modules/cjs/loader.js:790:12)","    at Function.executeUserEntryPoint [as runMain] (internal/modules/run_main.js:75:12)","    at internal/main/run_main_module.js:17:47"]}
+```
+
+Après investigation, j'ai du mettre à jour le paquet `@netlify/plugin-gatsby` dans Netlify, qui permet de construire correctement le livrable. Pour optimiser également le déploiement, j'ai rajouté `gatsby-plugin-netlify` à mon projet Node et dans le fichier `gatsby-config.js`. Ce paquet permet entre autre de fournir des fonctionnalités avancées comme le SSR, DSG ou encore l'optimisation du cache.
+
+![Mise à jour du paquet](/home/arsene/projects/tracs-gatsby.wiki/netlify-gatsby-plugin.png)
+
+### Améliorations possibles
+
+Mon projet Netlify à été configuré depuis l'interface web, mais en lisant la documentation je me suis également rendu compte qu'il était possible de configurer entièrement par fichier de configuration `netlify.toml`. [File-based configuration | Netlify Docs](https://docs.netlify.com/configure-builds/file-based-configuration/)
+
+
