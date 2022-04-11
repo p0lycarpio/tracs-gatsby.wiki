@@ -62,7 +62,6 @@ Récuperer tous les articles
     }
   }
 }
-
 ```
 
 ### allMdx lang
@@ -94,5 +93,4 @@ Récuperer tous les articles en anglais
     }
   }
 }
-
 ```

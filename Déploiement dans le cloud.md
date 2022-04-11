@@ -6,11 +6,11 @@ Netlify propose une offre gratuite très permisive et possède une très bonne i
 
 Après m'être identifié sur le service, puis avoir connecté mon dépôt Github, j'ai créé une nouvelle application. Netlify détecte automatiquement le type de projet en fonction du code présent dans le dépôt.
 
-![Capture Netlify create project](https://www.netlify.com/v3/img/blog/deploy_settings.png)
+<img src="https://www.netlify.com/v3/img/blog/deploy_settings.png" title="" alt="Capture Netlify create project" width="312">
 
 Ensuite, Netlify construit automatiquemet le projet, à chaque commit dans la branche `master` :
 
-![Building](https://www.netlify.com/v3/img/blog/deploy_progress.png)
+<img src="https://www.netlify.com/v3/img/blog/deploy_progress.png" title="" alt="Building" width="403">
 
 Voici le résultat : https://tracs-polycarpio.netlify.app/fr/
 
@@ -24,10 +24,8 @@ Lors du projet, j'ai du faire face à une erreur de build :
 
 Après investigation, j'ai du mettre à jour le paquet `@netlify/plugin-gatsby` dans Netlify, qui permet de construire correctement le livrable. Pour optimiser également le déploiement, j'ai rajouté `gatsby-plugin-netlify` à mon projet Node et dans le fichier `gatsby-config.js`. Ce paquet permet entre autre de fournir des fonctionnalités avancées comme le SSR, DSG ou encore l'optimisation du cache.
 
-![Mise à jour du paquet](/home/arsene/projects/tracs-gatsby.wiki/netlify-gatsby-plugin.png)
+<img title="" src="https://raw.githubusercontent.com/wiki/p0lycarpio/tracs-gatsby/netlify-gatsby-plugin.png" alt="Mise à jour du paquet" width="568">
 
 ### Améliorations possibles
 
 Mon projet Netlify à été configuré depuis l'interface web, mais en lisant la documentation je me suis également rendu compte qu'il était possible de configurer entièrement par fichier de configuration `netlify.toml`. [File-based configuration | Netlify Docs](https://docs.netlify.com/configure-builds/file-based-configuration/)
-
-
