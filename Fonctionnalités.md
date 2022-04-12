@@ -119,7 +119,7 @@ Cela s'explique car j'ai réutilisé la même logique que pour le développement
 
 ## Solution
 
-Pour palier ce problème, après de nombreuses recherches, j'ai trouvé un article de blog expliquant comment gérer ce cas de plusieurs sources MDX.
+Pour palier ce problème, après de nombreuses recherches, j'ai trouvé [un article de blog](https://paulie.dev/posts/2021/03/file-system-routes-multi-source-mdx/) expliquant comment gérer ce cas de plusieurs sources MDX.
 
 Il est donc question ici de faire un routage en fonction du type de fichier MDX. L'ajout d'un nouveau champ dans le MDX permet d'identifier chaque fichier :
 
@@ -141,7 +141,7 @@ type: "themes"
 ---
 ```
 
-Dans le composant, je rajoute ce champ dans le nom de fichier, comme dans ce cas que j'ai trouvé sur internet : [Gatsby File System Route API: Multiple Source MDX](https://paulie.dev/posts/2021/03/file-system-routes-multi-source-mdx/)
+Dans le composant, je rajoute ce champ dans le nom de fichier. Cette solution qui a été modifié par la suite est toujours consultable sur la branche [feature/multiple-mdx](https://github.com/p0lycarpio/tracs-gatsby/tree/feature/multiple-mdx).
 
 # L'internationalisation
 
@@ -392,7 +392,7 @@ Je peux ensuite l'appeller comme ceci (dans un useEffect dans le cas présent, p
 
 On souhaite pouvoir recherche des articles disponible sur le site via une barre.
 
-Pour cette fonctionnalité, il y a plusieurs moyens de faire. On peut faire appel à un service externe comme Algolia ou l'intégrer à un Elasticsearch que l'on a sur un serveur.
+Pour cette fonctionnalité, il y a plusieurs moyens de faire. On peut faire appel à un service externe comme Algolia ou l'intégrer à un Elasticsearch que l'on a sur un serveur. Voir : [Adding Search - Gatsby](https://www.gatsbyjs.com/docs/how-to/adding-common-features/adding-search/)
 
 Etant donné qu'on veut éviter de maintenir plusieurs services et que l'on a fait le choix de faire le parti pris du "tout généré", je vais mettre en place une recherche client-side.
 

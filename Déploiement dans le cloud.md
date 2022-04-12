@@ -29,3 +29,46 @@ Après investigation, j'ai du mettre à jour le paquet `@netlify/plugin-gatsby` 
 ### Améliorations possibles
 
 Mon projet Netlify à été configuré depuis l'interface web, mais en lisant la documentation je me suis également rendu compte qu'il était possible de configurer entièrement par fichier de configuration `netlify.toml`. [File-based configuration | Netlify Docs](https://docs.netlify.com/configure-builds/file-based-configuration/)
+
+# Netlify CMS
+
+Au cours de la configuration  de Netlify, j'ai vu que l'entreprise produisait également un service open-source appellé [Netlify CMS](https://www.netlifycms.org/). Netlify est un CMS headless, cela signfie qu'il fournit une interface d'administration pour les rédacteurs sans construire le front du site. Il permet également de pousser directement le contenu édité dans un dépôt Git. Cette fonctionnalité m'a intéressé car il permet de répondre à un besoin que Cyrille à exprimé.
+
+Après installation des paquets : `netlify-cms-app` et `gatsby-plugin-netlify-cms` j'ai créé le fichier de configuration `/static/admin/config.yml` :
+
+```yml
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+i18n:
+  structure: multiple_files
+  locales: [en, fr, pt, es]
+
+media_folder: "static/images/uploads"
+
+collections:
+  - name: "articles"
+    label: "Articles"
+    folder: "content/articles"
+    summary: "{{fields.title}} ({{fields.lang}}) - {{fields.author}}"
+    create: true
+    i18n: true
+    identifier_field: slug
+    media_folder: "assets"
+    path: "{{title}}/index"
+    slug: "index"
+    extension: "md"
+    format: "frontmatter"
+    preview_path: "{{fields.lang}}/{{fields.slug}}"
+    fields:
+      - { label: "Titre", name: "title", widget: "string", required: true, i18n: true }
+      - { label: "Date", name: "date", widget: "datetime" }
+[...]
+```
+
+Cela créé l'URL [/admin](https://tracs-polycarpio.netlify.app/admin) avec les champs et paramètres définis. Voici le résultat dans l'editeur :
+
+![Netlify CMS](https://raw.githubusercontent.com/wiki/p0lycarpio/tracs-gatsby/netlify-gatsby-cms.png)
