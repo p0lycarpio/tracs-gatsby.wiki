@@ -71,4 +71,4 @@ collections:
 
 Cela créé l'URL [/admin](https://tracs-polycarpio.netlify.app/admin) avec les champs et paramètres définis. Voici le résultat dans l'editeur :
 
-![Netlify CMS](https://raw.githubusercontent.com/wiki/p0lycarpio/tracs-gatsby/netlify-gatsby-cms.png)
+![Netlify CMS](https://raw.githubusercontent.com/wiki/p0lycarpio/tracs-gatsby/netlify-cms.png)
