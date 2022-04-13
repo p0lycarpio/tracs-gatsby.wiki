@@ -1,6 +1,6 @@
 J'ai décidé de déployer mon site en temps réel dans le cloud, en utilisant le service Netlify. Il a la particularité d'être conçu pour déployer des projets web, et est assez agnostique concernant les frameworks utilisés.
 
-Netlify propose une offre gratuite très permisive et possède une très bonne intégration avec Github et mon projet. En effet, Netlify va se charger dans mon cas de `build` mon code depuis Github et va ensuite le servir sur le web.
+Netlify propose une offre gratuite très permissive et possède une très bonne intégration avec Github et mon projet. En effet, Netlify va se charger dans mon cas de `build` mon code depuis Github et va ensuite le servir sur le web.
 
 ## Mise en place
 
@@ -8,7 +8,7 @@ Après m'être identifié sur le service, puis avoir connecté mon dépôt Githu
 
 <img src="https://www.netlify.com/v3/img/blog/deploy_settings.png" title="" alt="Capture Netlify create project" width="312">
 
-Ensuite, Netlify construit automatiquemet le projet, à chaque commit dans la branche `master` :
+Ensuite, Netlify construit automatiquement le projet, à chaque commit dans la branche `master` :
 
 <img src="https://www.netlify.com/v3/img/blog/deploy_progress.png" title="" alt="Building" width="403">
 
@@ -32,7 +32,7 @@ Mon projet Netlify à été configuré depuis l'interface web, mais en lisant la
 
 # Netlify CMS
 
-Au cours de la configuration  de Netlify, j'ai vu que l'entreprise produisait également un service open-source appellé [Netlify CMS](https://www.netlifycms.org/). Netlify est un CMS headless, cela signfie qu'il fournit une interface d'administration pour les rédacteurs sans construire le front du site. Il permet également de pousser directement le contenu édité dans un dépôt Git. Cette fonctionnalité m'a intéressé car il permet de répondre à un besoin que Cyrille à exprimé.
+Au cours de la réalisation des fonctionnalités liés à l'i18n le besoin d'édition de Markdown s'est fait ressentir. L'entreprise Netlify produit également un service open-source appelé [Netlify CMS](https://www.netlifycms.org/). Netlify est un CMS headless, cela signifie qu'il fournit une interface d'administration pour les rédacteurs sans construire le front du site. Il permet également de pousser directement le contenu édité dans un dépôt Git. Cette fonctionnalité m'a intéressé car il permet de répondre à un besoin que Cyrille à exprimé.
 
 Après installation des paquets : `netlify-cms-app` et `gatsby-plugin-netlify-cms` j'ai créé le fichier de configuration `/static/admin/config.yml` :
 
@@ -69,6 +69,6 @@ collections:
 [...]
 ```
 
-Cela créé l'URL [/admin](https://tracs-polycarpio.netlify.app/admin) avec les champs et paramètres définis. Voici le résultat dans l'editeur :
+Cela créé l'URL [/admin](https://tracs-polycarpio.netlify.app/admin) avec les champs et paramètres définis. Voici le résultat dans l’éditeur :
 
 ![Netlify CMS](https://raw.githubusercontent.com/wiki/p0lycarpio/tracs-gatsby/netlify-cms.png)
